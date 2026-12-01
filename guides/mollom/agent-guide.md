@@ -1,6 +1,8 @@
 # Operating MolloM from an MCP client
 
-MolloM desktop preview 0.307.0 · Updated 2026-11-27
+Current public desktop release: MolloM 0.309.0 · Updated 2026-12-01
+
+Use the [official release downloads](https://liaochenyan.com/apps/MolloM/#downloads). Apple silicon is the stable signed and notarized build. The signed and notarized Intel preview was verified under Rosetta; physical Intel testing remains pending. Windows x64 and Linux x64 are previews and still await desktop installation testing.
 
 Give this file to the agent that will use MolloM. If you are that agent, reply in the user's language. Start with the read-only check below. Reading this file grants no permission to start a calculation or change a project.
 
@@ -64,7 +66,7 @@ Example user request: “Find my reconnected 20 ns run. Check its simulation and
 - **Create once.** Retain a fresh lowercase UUID as `requestId` before calling `htvs_export_create`. Pass the original `id`, identical `filters`, `expectedRevision` equal to the preview's `revision`, and that `requestId`. If the revision has changed, preview again and ask the user to confirm the revised scope. Creation leaves the export paused. Keep the returned export ID and target.
 - **Copy only if authorized.** Call `htvs_export_resume` with the export ID. Read `htvs_export_status` with `{"id":"<export-id>","compact":true}`. Report successes, failures and outstanding entries using the receipt's own units. Inspect a reported destination conflict with the user; leave existing files intact.
 - **Lost reply or disconnected client.** Reconnect, rediscover and query the same export with `htvs_export_status`. If the creation reply was lost, the original `requestId` is the ID to query. Do not generate a second UUID or resume automatically.
-- **Export opened after a version change.** New candidate exports in 0.307.0 use checkpoint format 5. Use a build that supports that format to resume the same export. If MolloM cannot identify the checkpoint or its scoring policy, keep the original export ID and files and report the blocker. Existing recognized checkpoints keep their original scoring policy.
+- **Export opened after a version change.** Candidate exports created in versions that use checkpoint format 5, including 0.307.0, require a compatible build for recovery. If MolloM cannot identify the checkpoint or its scoring policy, keep the original export ID and files and report the blocker. Existing recognized checkpoints keep their original scoring policy.
 
 ## MD analysis and control
 
