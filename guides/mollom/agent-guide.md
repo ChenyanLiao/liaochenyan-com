@@ -1,6 +1,6 @@
 # Operating MolloM from an MCP client
 
-Current public desktop release: MolloM 0.309.0 · Updated 2026-12-01
+Current public desktop release: MolloM 0.310.0 · Updated 2026-12-07
 
 Use the [official release downloads](https://liaochenyan.com/apps/MolloM/#downloads). Apple silicon is the stable signed and notarized build. The signed and notarized Intel preview was verified under Rosetta; physical Intel testing remains pending. Windows x64 and Linux x64 are previews and still await desktop installation testing.
 
