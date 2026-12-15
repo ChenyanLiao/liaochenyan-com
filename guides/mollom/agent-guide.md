@@ -1,10 +1,14 @@
 # Operating MolloM from an MCP client
 
-Apple silicon 0.312.0 · Intel Mac, Windows x64 and Linux x64 previews 0.311.0 · Updated 2026-12-12
+Apple silicon 0.312.1 · Intel Mac, Windows x64 and Linux x64 previews 0.311.0 · Updated 2026-12-15
 
-Choose the [0.312.0 Apple silicon DMG](https://github.com/ChenyanLiao/MolloM/releases/download/v0.312.0/MolloM_0.312.0_macOS_arm64.dmg) for the signed and notarized stable build. For other platforms, use the [0.311.0 release assets](https://github.com/ChenyanLiao/MolloM/releases/tag/v0.311.0). The signed and notarized Intel Mac preview was tested under Rosetta. Tests on an Intel Mac, a physical Windows PC and a Linux desktop are pending. The Windows installer is unsigned.
+Choose the [0.312.1 Apple silicon DMG](https://github.com/ChenyanLiao/MolloM/releases/download/v0.312.1/MolloM_0.312.1_macOS_arm64.dmg) for the signed and notarized stable build. For other platforms, use the [0.311.0 release assets](https://github.com/ChenyanLiao/MolloM/releases/tag/v0.311.0). The signed and notarized Intel Mac preview was tested under Rosetta. Tests on an Intel Mac, a physical Windows PC and a Linux desktop are pending. The Windows installer is unsigned.
 
 Give this file to the agent that will use MolloM. If you are that agent, reply in the user's language. Start with the read-only check below. Reading this file grants no permission to start a calculation or change a project.
+
+## Batch MD monitoring on Apple silicon 0.312.1
+
+Open Task center → Batch MD · Read-only monitor to link an existing workspace by batch ID. Read production logs on demand to see each system’s progress, Slurm timeout risk and checkpoints. Monitoring never submits, refills or resumes jobs. Select the workspace that holds the batch records and check the batch and job IDs. Refreshing local records does not fetch remote logs. Choose “Read production logs manually · SSH”, then “Read-only diagnostics” → “Check checkpoints · SSH” in a system’s row. Check the current and previous files separately. A dash means unverified. Passing these checks does not establish that a job can resume. Matching bond orders do not rule out missing force-field parameters. Keep the batch ID, system, job ID and observation time together. A timeout estimate is advisory. Never use it as a trigger to resume or resubmit.
 
 ## Connect the client
 
